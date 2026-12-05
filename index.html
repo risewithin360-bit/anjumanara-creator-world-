@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241b45">
+<meta name="description" content="Anjumanara Creator Business World — create, learn, grow and manage your creator journey.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Anjumanara Creator Business World</title>
+<style>
+:root{--bg:#f5f3fa;--ink:#241b45;--purple:#4c367d;--gold:#d6a84f;--card:#fff;--muted:#716b80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#211b30;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#241b45,#59418a);color:#fff;padding:22px 17px 18px;border-radius:0 0 24px 24px}
+.brand{font-size:12px;letter-spacing:2px;color:#f3d58d;font-weight:800}.hero{font-size:24px;font-weight:850;margin:7px 0 3px}.sub{font-size:12px;color:#ddd4f0}
+main{max-width:760px;margin:auto;padding:14px 13px 90px}.nav{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:4}
+.nav button{border:0;background:#e8e2f2;color:var(--ink);padding:10px 13px;border-radius:22px;white-space:nowrap;font-weight:700}
+.nav button.active{background:var(--purple);color:#fff}
+section{display:none}section.active{display:block}.card{background:var(--card);border-radius:17px;padding:15px;margin:0 0 12px;box-shadow:0 3px 14px #2c1e4b0c}
+h2{font-size:19px;margin:4px 0 12px;color:var(--ink)}h3{font-size:15px;margin:0 0 8px;color:var(--ink)}
+p{line-height:1.55}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#f1edf8;border-radius:13px;padding:12px}.stat b{display:block;font-size:21px;color:var(--purple)}
+label{display:block;font-size:13px;font-weight:700;margin:9px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ded8e9;border-radius:11px;background:#fff;font:inherit;color:#241b45}
+textarea{min-height:82px;resize:vertical}
+button.primary{background:var(--purple);color:#fff;border:0;padding:11px 15px;border-radius:11px;font-weight:750;margin-top:10px}
+button.secondary{background:#eee9f6;color:var(--ink);border:0;padding:9px 12px;border-radius:10px;font-weight:700}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.task{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee}.task input{width:auto;margin-top:4px}
+.task.done span{text-decoration:line-through;color:#8c8795}
+.item{border:1px solid #eee8f5;border-radius:12px;padding:11px;margin:8px 0}
+.pill{display:inline-block;background:#f2edf9;color:#543d80;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700}
+footer{text-align:center;color:#827b8f;font-size:11px;padding:10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ ANJUMANARA</div><div class="hero">Creator Business World</div><div class="sub">CREATE • LEARN • GROW • EARN</div></header>
+<main>
+<div class="nav" id="nav">
+<button class="active" data-tab="home">হোম</button><button data-tab="planner">দৈনিক প্ল্যান</button><button data-tab="studio">কনটেন্ট স্টুডিও</button><button data-tab="growth">গ্রোথ রোডম্যাপ</button><button data-tab="income">আয়ের হিসাব</button>
+</div>
+<section id="home" class="active">
+<div class="card"><h2>স্বাগতম, Creator! 🌟</h2><p class="muted">আজকের ছোট ছোট কাজই তোমার দীর্ঘমেয়াদি অগ্রগতির ভিত্তি। নিয়মিত তৈরি করো, শিখো এবং ফলাফল দেখে পরিকল্পনা বদলাও।</p>
+<div class="grid"><div class="stat"><span class="muted">আজকের কাজ সম্পন্ন</span><b id="doneCount">0</b></div><div class="stat"><span class="muted">মোট নথিভুক্ত আয়</span><b id="totalIncome">৳0</b></div><div class="stat"><span class="muted">রোডম্যাপ</span><b>৯০ দিন</b></div></div></div>
+<div class="card"><h3>তোমার Creator বিভাগ</h3><div class="grid">
+<div class="item">📘 <b>Facebook</b><div class="muted">Reels, Page ও Monetization</div></div><div class="item">📸 <b>Instagram</b><div class="muted">Reels ও Brand Collaboration</div></div><div class="item">▶️ <b>YouTube</b><div class="muted">Shorts ও Channel Growth</div></div><div class="item">🎵 <b>TikTok</b><div class="muted">ভিডিও ও Audience</div></div><div class="item">✨ <b>AI Creator</b><div class="muted">AI ছবি ও ভিডিও আইডিয়া</div></div><div class="item">🧵 <b>Fashion Creator</b><div class="muted">ডিজাইন ও হাতের কাজ</div></div><div class="item">🐱 <b>Mini Cat</b><div class="muted">মজার ও গল্পের রিলস</div></div></div></div>
+<div class="card"><h3>আজকের মূল নিয়ম</h3><p>একটি ভালো, নিজস্ব কনটেন্ট তৈরি করো। একই ভিডিও সব প্ল্যাটফর্মে দেওয়ার আগে প্রতিটি প্ল্যাটফর্মের ফরম্যাট ও নীতিমালা মেনে নাও। আয়ের নিশ্চয়তা নেই—দক্ষতা, ধারাবাহিকতা ও দর্শকের প্রতিক্রিয়া দেখে এগোবে।</p></div>
+</section>
+<section id="planner">
+<div class="card"><h2>দৈনিক কাজের সময়সূচি</h2><p class="muted">সময়গুলো আগের পরিকল্পনা অনুযায়ী রাখা হয়েছে। নিজের সুবিধামতো বদলাতে পারো।</p><div id="tasks"></div><button class="secondary" onclick="resetTasks()">আজকের চেকলিস্ট রিসেট</button></div>
+<div class="card"><h3>নিজের কাজ যোগ করো</h3><label>কাজের নাম</label><input id="newTask" placeholder="যেমন: নতুন রিলসের স্ক্রিপ্ট"><label>সময়</label><input id="newTime" placeholder="যেমন: ৫:০০ PM"><button class="primary" onclick="addTask()">কাজ যোগ করো</button></div>
+</section>
+<section id="studio">
+<div class="card"><h2>কনটেন্ট আইডিয়া তৈরি</h2><label>কনটেন্টের ধরন</label><select id="kind"><option>Motivation</option><option>Life Story</option><option>Family & Emotion</option><option>Funny / Mini Cat</option><option>AI Fantasy</option><option>Fashion & Craft</option><option>Love & Friendship</option></select>
+<label>ভিডিওর বিষয়</label><input id="topic" placeholder="যেমন: কঠিন সময়ে নিজেকে বিশ্বাস করা">
+<label>ভাষা</label><select id="language"><option>বাংলা</option><option>বাংলা + English</option><option>English</option></select>
+<button class="primary" onclick="makeIdea()">কনটেন্ট প্যাকেজ তৈরি</button><div id="idea" class="item" style="display:none"></div></div>
+<div class="card"><h3>নিজের স্ক্রিপ্ট লাইব্রেরি</h3><label>স্ক্রিপ্ট / ক্যাপশন লিখো</label><textarea id="scriptText" placeholder="তোমার নিজের লেখা এখানে রাখো..."></textarea><button class="primary" onclick="saveScript()">লাইব্রেরিতে সংরক্ষণ</button><div id="scripts"></div></div>
+</section>
+<section id="growth">
+<div class="card"><h2>৯০ দিনের Creator Roadmap</h2><p class="muted">এটি শেখা ও কাজের পরিকল্পনা; নির্দিষ্ট আয় বা ভাইরাল হওয়ার প্রতিশ্রুতি নয়।</p>
+<div class="item"><span class="pill">দিন ১–৩০ · ভিত্তি</span><h3>নিজস্ব কনটেন্ট ও নিয়মিততা</h3><ul><li>প্রতিটি প্ল্যাটফর্মের প্রোফাইল ও বায়ো ঠিক করা</li><li>নিজের ২–৩টি কনটেন্ট থিম পরীক্ষা করা</li><li>সপ্তাহে অন্তত ৩টি মানসম্মত অরিজিনাল ভিডিওর লক্ষ্য</li><li>হুক, গল্প বলা, আলো ও অডিও অনুশীলন</li></ul></div>
+<div class="item"><span class="pill">দিন ৩১–৬০ · উন্নতি</span><h3>দর্শক বোঝা ও দক্ষতা বাড়ানো</h3><ul><li>Retention, watch time, comments ও shares দেখা</li><li>ভালো ফলের বিষয় নিয়ে নতুনভাবে কাজ করা</li><li>সাবটাইটেল ও পরিষ্কার এডিটিং অনুশীলন</li><li>Fashion / AI কাজের নমুনা সাজানো</li></ul></div>
+<div class="item"><span class="pill">দিন ৬১–৯০ · আয়ের প্রস্তুতি</span><h3>পেশাদার উপস্থিতি</h3><ul><li>Brand portfolio ও যোগাযোগের পরিচিতি তৈরি</li><li>নিজের কাজের নমুনা ও সার্ভিস তালিকা সাজানো</li><li>প্ল্যাটফর্মের Monetization eligibility যাচাই</li><li>আয়-ব্যয় ও কাজের ফলাফল পর্যালোচনা</li></ul></div></div>
+<div class="card"><h3>সাপ্তাহিক পর্যালোচনা</h3><textarea id="review" placeholder="এই সপ্তাহে কী ভালো হলো? কী শিখলে? পরের সপ্তাহে কী বদলাবে?"></textarea><button class="primary" onclick="saveReview()">পর্যালোচনা সংরক্ষণ</button><p class="muted" id="reviewStatus"></p></div>
+</section>
+<section id="income">
+<div class="card"><h2>আয়ের হিসাব</h2><div class="grid"><div class="stat"><span class="muted">মোট আয়</span><b id="incomeSum">৳0</b></div><div class="stat"><span class="muted">এন্ট্রি</span><b id="incomeEntries">0</b></div></div>
+<label>প্ল্যাটফর্ম / কাজ</label><select id="source"><option>Facebook</option><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Fashion Order</option><option>Other</option></select>
+<div class="row"><div><label>টাকার পরিমাণ (৳)</label><input id="amount" type="number" min="0" placeholder="0"></div><div><label>তারিখ</label><input id="incomeDate" type="date"></div></div>
+<label>নোট (ঐচ্ছিক)</label><input id="incomeNote" placeholder="যেমন: ডিজাইন অর্ডার">
+<button class="primary" onclick="addIncome()">আয়ের এন্ট্রি যোগ করো</button><div id="incomeList"></div></div>
+<div class="card"><h3>তথ্য ব্যাকআপ</h3><p class="muted">এই অ্যাপের তথ্য এই ব্রাউজার/ডিভাইসে সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছে গেলে তথ্য হারাতে পারে।</p><button class="secondary" onclick="exportData()">ডেটা ব্যাকআপ ডাউনলোড</button></div>
+</section>
+<footer>ANJUMANARA CREATOR BUSINESS WORLD · VERSION 2.0</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let tasks=read('acbw_tasks',[
+{time:'7:20 AM',name:'আজকের পরিকল্পনা ও আইডিয়া',done:false},
+{time:'4:00 PM',name:'ভিডিও রেকর্ডিং',done:false},
+{time:'4:30 PM',name:'এডিটিং ও সাবটাইটেল',done:false},
+{time:'6:00 PM',name:'পোস্ট / পাবলিশ',done:false},
+{time:'7:30 PM',name:'কমেন্ট ও দর্শকের সঙ্গে যোগাযোগ',done:false},
+{time:'8:30 PM',name:'ভিউ ও পারফরম্যান্স দেখা',done:false},
+{time:'8:45 PM',name:'আগামীকালের পরিকল্পনা',done:false}
+]);
+let incomes=read('acbw_income',[]), scripts=read('acbw_scripts',[]);
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');}));
+function renderTasks(){$('tasks').innerHTML=tasks.map((t,i)=>`<label class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span><b>${t.time}</b> · ${escapeHtml(t.name)}</span></label>`).join('');$('doneCount').textContent=tasks.filter(t=>t.done).length+'/'+tasks.length;write('acbw_tasks',tasks)}
+function toggleTask(i){tasks[i].done=!tasks[i].done;renderTasks()}
+function resetTasks(){tasks.forEach(t=>t.done=false);renderTasks()}
+function addTask(){let n=$('newTask').value.trim(),t=$('newTime').value.trim()||'নিজের সময়';if(!n)return;tasks.push({time:t,name:n,done:false});$('newTask').value='';$('newTime').value='';renderTasks()}
+function makeIdea(){let k=$('kind').value,topic=$('topic').value.trim()||'জীবনের একটি শিক্ষা',lang=$('language').value;let hook=`“${topic}—এই কথাটি হয়তো আজ তোমার শোনা দরকার।”`;let body=`কখনো কখনো পথ কঠিন মনে হয়। কিন্তু ছোট ছোট চেষ্টা, ধৈর্য আর নিজের কাজের প্রতি সততা আমাদের এগিয়ে যেতে সাহায্য করে। অন্যের সঙ্গে তুলনা নয়—গতকালের নিজের চেয়ে আজ একটু ভালো হওয়াই লক্ষ্য।`;let cap=`প্রতিটি ছোট পদক্ষেপই একদিন বড় পরিবর্তনের অংশ হতে পারে। ✨`;let tags='#Motivation #LifeStory #BanglaContent #CreatorJourney';$('idea').style.display='block';$('idea').innerHTML=`<h3>${escapeHtml(k)} · ${escapeHtml(topic)}</h3><p><b>৩ সেকেন্ডের হুক:</b> ${escapeHtml(hook)}</p><p><b>ভয়েসওভার খসড়া:</b> ${escapeHtml(body)}</p><p><b>ক্যাপশন:</b> ${escapeHtml(cap)}</p><p><b>Hashtags:</b> ${tags}</p><p class="muted">ভাষা নির্বাচন: ${escapeHtml(lang)} · প্রকাশের আগে নিজের অভিজ্ঞতা ও ভাষায় সম্পাদনা করো।</p>`}
+function saveScript(){let s=$('scriptText').value.trim();if(!s)return;scripts.unshift(s);write('acbw_scripts',scripts);$('scriptText').value='';renderScripts()}
+function renderScripts(){$('scripts').innerHTML=scripts.map((s,i)=>`<div class="item">${escapeHtml(s)}<p><button class="secondary" onclick="deleteScript(${i})">মুছুন</button></p></div>`).join('')}
+function deleteScript(i){scripts.splice(i,1);write('acbw_scripts',scripts);renderScripts()}
+function addIncome(){let a=Number($('amount').value);if(!(a>0))return alert('সঠিক টাকার পরিমাণ লিখো।');incomes.unshift({source:$('source').value,amount:a,date:$('incomeDate').value,note:$('incomeNote').value});write('acbw_income',incomes);$('amount').value='';$('incomeNote').value='';renderIncome()}
+function renderIncome(){let sum=incomes.reduce((s,x)=>s+x.amount,0);$('totalIncome').textContent='৳'+sum.toLocaleString('en-IN');$('incomeSum').textContent='৳'+sum.toLocaleString('en-IN');$('incomeEntries').textContent=incomes.length;$('incomeList').innerHTML=incomes.map(x=>`<div class="item"><b>${escapeHtml(x.source)}</b> · ৳${x.amount.toLocaleString('en-IN')}<div class="muted">${escapeHtml(x.date||'তারিখ নেই')} ${escapeHtml(x.note||'')}</div></div>`).join('')}
+function saveReview(){write('acbw_review',$('review').value);$('reviewStatus').textContent='এই ডিভাইসে সংরক্ষিত হয়েছে।'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let data={tasks,incomes,scripts,review:read('acbw_review','')};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Anjumanara_Creator_Backup.json';a.click();URL.revokeObjectURL(a.href)}
+$('review').value=read('acbw_review','');renderTasks();renderIncome();renderScripts();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script>
+</body></html>
