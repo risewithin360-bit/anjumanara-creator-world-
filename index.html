@@ -1,114 +1,513 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#241b45">
-<meta name="description" content="Anjumanara Creator Business World — create, learn, grow and manage your creator journey.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Anjumanara Creator World - Create, Learn, Grow and Earn">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Anjumanara Creator Business World</title>
+<link rel="icon" href="icons/icon-192.png">
+<title>Anjumanara Creator World</title>
+
 <style>
-:root{--bg:#f5f3fa;--ink:#241b45;--purple:#4c367d;--gold:#d6a84f;--card:#fff;--muted:#716b80}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#211b30;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-header{background:linear-gradient(135deg,#241b45,#59418a);color:#fff;padding:22px 17px 18px;border-radius:0 0 24px 24px}
-.brand{font-size:12px;letter-spacing:2px;color:#f3d58d;font-weight:800}.hero{font-size:24px;font-weight:850;margin:7px 0 3px}.sub{font-size:12px;color:#ddd4f0}
-main{max-width:760px;margin:auto;padding:14px 13px 90px}.nav{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;position:sticky;top:0;background:var(--bg);z-index:4}
-.nav button{border:0;background:#e8e2f2;color:var(--ink);padding:10px 13px;border-radius:22px;white-space:nowrap;font-weight:700}
-.nav button.active{background:var(--purple);color:#fff}
-section{display:none}section.active{display:block}.card{background:var(--card);border-radius:17px;padding:15px;margin:0 0 12px;box-shadow:0 3px 14px #2c1e4b0c}
-h2{font-size:19px;margin:4px 0 12px;color:var(--ink)}h3{font-size:15px;margin:0 0 8px;color:var(--ink)}
-p{line-height:1.55}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{background:#f1edf8;border-radius:13px;padding:12px}.stat b{display:block;font-size:21px;color:var(--purple)}
-label{display:block;font-size:13px;font-weight:700;margin:9px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ded8e9;border-radius:11px;background:#fff;font:inherit;color:#241b45}
-textarea{min-height:82px;resize:vertical}
-button.primary{background:var(--purple);color:#fff;border:0;padding:11px 15px;border-radius:11px;font-weight:750;margin-top:10px}
-button.secondary{background:#eee9f6;color:var(--ink);border:0;padding:9px 12px;border-radius:10px;font-weight:700}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-.task{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee}.task input{width:auto;margin-top:4px}
-.task.done span{text-decoration:line-through;color:#8c8795}
-.item{border:1px solid #eee8f5;border-radius:12px;padding:11px;margin:8px 0}
-.pill{display:inline-block;background:#f2edf9;color:#543d80;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700}
-footer{text-align:center;color:#827b8f;font-size:11px;padding:10px}
+:root{
+ --bg:#f5f2fa;--ink:#251b43;--purple:#593c91;
+ --gold:#e2b65d;--card:#fff;--muted:#777084;
+ --soft:#eee8f7;--green:#287b56;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{
+ background:linear-gradient(135deg,#241b45,#68479e);
+ color:white;padding:25px 18px;border-radius:0 0 25px 25px;
+}
+.brand{color:#f3d58d;font-size:12px;letter-spacing:3px;font-weight:900}
+.hero{font-size:25px;font-weight:900;margin:7px 0}
+.sub{font-size:12px;color:#e1d9ef}
+main{max-width:850px;margin:auto;padding:14px 13px 90px}
+.nav{display:flex;gap:7px;overflow-x:auto;position:sticky;top:0;
+ background:var(--bg);z-index:5;padding:8px 0 12px}
+.nav button{white-space:nowrap;border:0;border-radius:22px;
+ background:#e8e1f2;padding:10px 14px;color:var(--ink);font-weight:750}
+.nav button.active{background:var(--purple);color:white}
+section{display:none}
+section.active{display:block}
+.card{background:white;padding:16px;border-radius:17px;
+ margin-bottom:13px;box-shadow:0 3px 14px #241b4510}
+h2{font-size:19px;margin:3px 0 12px}
+h3{font-size:15px;margin:0 0 9px}
+p{line-height:1.6}
+.muted{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat,.tile{background:#f0ebf7;border-radius:13px;padding:12px}
+.stat b{display:block;font-size:22px;color:var(--purple)}
+.tile{border:1px solid #eee8f5}
+.tile .emoji{font-size:25px}
+.tile b{display:block;margin:5px 0}
+label{display:block;font-size:13px;font-weight:750;margin:10px 0 5px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #ded7e9;
+ border-radius:11px;background:white;font:inherit;color:var(--ink)
+}
+textarea{min-height:95px;resize:vertical}
+button{cursor:pointer}
+.primary,.secondary,.danger{
+ border:0;border-radius:11px;padding:11px 14px;font-weight:750;margin-top:10px
+}
+.primary{background:var(--purple);color:white}
+.secondary{background:var(--soft);color:var(--ink)}
+.danger{background:#f9e8e8;color:#a12e2e}
+.full{width:100%}
+.item{border:1px solid #eee8f5;border-radius:12px;padding:12px;margin:9px 0}
+.pill{display:inline-block;background:#eee7f7;color:#583d89;
+ padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.task{display:flex;gap:9px;align-items:center;padding:10px 0;
+ border-bottom:1px solid #eee}
+.task input{width:auto}
+.done span{text-decoration:line-through;color:#888}
+.result{background:#f8f5fc;border-left:4px solid var(--gold);
+ padding:13px;border-radius:10px;margin-top:12px;white-space:pre-wrap;line-height:1.7}
+.platform{font-size:12px;color:var(--muted)}
+footer{text-align:center;color:#827b8f;font-size:11px;padding:15px}
 @media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
+
 <body>
-<header><div class="brand">✦ ANJUMANARA</div><div class="hero">Creator Business World</div><div class="sub">CREATE • LEARN • GROW • EARN</div></header>
+<header>
+ <div class="brand">✦ ANJUMANARA</div>
+ <div class="hero">Creator Business World</div>
+ <div class="sub">CREATE • LEARN • GROW • EARN</div>
+ <p class="muted" style="color:#e6dff1">Your personal creator workspace</p>
+</header>
+
 <main>
-<div class="nav" id="nav">
-<button class="active" data-tab="home">হোম</button><button data-tab="planner">দৈনিক প্ল্যান</button><button data-tab="studio">কনটেন্ট স্টুডিও</button><button data-tab="growth">গ্রোথ রোডম্যাপ</button><button data-tab="income">আয়ের হিসাব</button>
-</div>
+<nav class="nav" id="nav">
+ <button class="active" data-tab="home">🏠 হোম</button>
+ <button data-tab="platforms">🌐 প্ল্যাটফর্ম</button>
+ <button data-tab="studio">🎬 কনটেন্ট</button>
+ <button data-tab="fashion">🧵 ফ্যাশন</button>
+ <button data-tab="planner">📅 রুটিন</button>
+ <button data-tab="roadmap">🚀 রোডম্যাপ</button>
+ <button data-tab="income">💰 আয়</button>
+ <button data-tab="library">📚 লাইব্রেরি</button>
+</nav>
+
+<!-- HOME -->
 <section id="home" class="active">
-<div class="card"><h2>স্বাগতম, Creator! 🌟</h2><p class="muted">আজকের ছোট ছোট কাজই তোমার দীর্ঘমেয়াদি অগ্রগতির ভিত্তি। নিয়মিত তৈরি করো, শিখো এবং ফলাফল দেখে পরিকল্পনা বদলাও।</p>
-<div class="grid"><div class="stat"><span class="muted">আজকের কাজ সম্পন্ন</span><b id="doneCount">0</b></div><div class="stat"><span class="muted">মোট নথিভুক্ত আয়</span><b id="totalIncome">৳0</b></div><div class="stat"><span class="muted">রোডম্যাপ</span><b>৯০ দিন</b></div></div></div>
-<div class="card"><h3>তোমার Creator বিভাগ</h3><div class="grid">
-<div class="item">📘 <b>Facebook</b><div class="muted">Reels, Page ও Monetization</div></div><div class="item">📸 <b>Instagram</b><div class="muted">Reels ও Brand Collaboration</div></div><div class="item">▶️ <b>YouTube</b><div class="muted">Shorts ও Channel Growth</div></div><div class="item">🎵 <b>TikTok</b><div class="muted">ভিডিও ও Audience</div></div><div class="item">✨ <b>AI Creator</b><div class="muted">AI ছবি ও ভিডিও আইডিয়া</div></div><div class="item">🧵 <b>Fashion Creator</b><div class="muted">ডিজাইন ও হাতের কাজ</div></div><div class="item">🐱 <b>Mini Cat</b><div class="muted">মজার ও গল্পের রিলস</div></div></div></div>
-<div class="card"><h3>আজকের মূল নিয়ম</h3><p>একটি ভালো, নিজস্ব কনটেন্ট তৈরি করো। একই ভিডিও সব প্ল্যাটফর্মে দেওয়ার আগে প্রতিটি প্ল্যাটফর্মের ফরম্যাট ও নীতিমালা মেনে নাও। আয়ের নিশ্চয়তা নেই—দক্ষতা, ধারাবাহিকতা ও দর্শকের প্রতিক্রিয়া দেখে এগোবে।</p></div>
+ <div class="card">
+  <h2>স্বাগতম তোমার Creator World-এ! 🌟</h2>
+  <p class="muted">নিজের দক্ষতা দিয়ে শিখো, তৈরি করো এবং ধীরে ধীরে নিজের কাজের জগৎ গড়ে তোলো।</p>
+  <div class="grid">
+   <div class="stat"><span class="muted">আজকের কাজ</span><b id="homeTasks">0/0</b></div>
+   <div class="stat"><span class="muted">মোট আয়</span><b id="homeIncome">৳0</b></div>
+   <div class="stat"><span class="muted">সংরক্ষিত স্ক্রিপ্ট</span><b id="homeScripts">0</b></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>তোমার Creator বিভাগ</h3>
+  <div class="grid">
+   <div class="tile"><span class="emoji">📘</span><b>Facebook</b><span class="muted">Reels ও Pages</span></div>
+   <div class="tile"><span class="emoji">📸</span><b>Instagram</b><span class="muted">Reels ও Brand</span></div>
+   <div class="tile"><span class="emoji">▶️</span><b>YouTube</b><span class="muted">Shorts ও ভিডিও</span></div>
+   <div class="tile"><span class="emoji">🎵</span><b>TikTok</b><span class="muted">Short videos</span></div>
+   <div class="tile"><span class="emoji">✨</span><b>AI Creator</b><span class="muted">Creative ideas</span></div>
+   <div class="tile"><span class="emoji">🧵</span><b>Fashion</b><span class="muted">Design & Craft</span></div>
+   <div class="tile"><span class="emoji">🐱</span><b>Mini Cat</b><span class="muted">Cat stories</span></div>
+   <div class="tile"><span class="emoji">💡</span><b>Motivation</b><span class="muted">Life stories</span></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>আজকের Creator লক্ষ্য</h3>
+  <p>১টি নিজস্ব ভিডিও তৈরি, ১টি নতুন বিষয় শেখা, দর্শকের মন্তব্যের উত্তর এবং দিনের ফলাফল পর্যালোচনা।</p>
+  <p class="muted">লক্ষ্য পূরণে সময় লাগতে পারে। ভিউ বা আয় নিশ্চিত নয়—নিজের দক্ষতা ও ধারাবাহিকতার ওপর মনোযোগ দাও।</p>
+ </div>
 </section>
-<section id="planner">
-<div class="card"><h2>দৈনিক কাজের সময়সূচি</h2><p class="muted">সময়গুলো আগের পরিকল্পনা অনুযায়ী রাখা হয়েছে। নিজের সুবিধামতো বদলাতে পারো।</p><div id="tasks"></div><button class="secondary" onclick="resetTasks()">আজকের চেকলিস্ট রিসেট</button></div>
-<div class="card"><h3>নিজের কাজ যোগ করো</h3><label>কাজের নাম</label><input id="newTask" placeholder="যেমন: নতুন রিলসের স্ক্রিপ্ট"><label>সময়</label><input id="newTime" placeholder="যেমন: ৫:০০ PM"><button class="primary" onclick="addTask()">কাজ যোগ করো</button></div>
+
+<!-- PLATFORMS -->
+<section id="platforms">
+ <div class="card">
+  <h2>Social Media Creator Studio</h2>
+  <label>প্ল্যাটফর্ম নির্বাচন</label>
+  <select id="platform">
+   <option>Facebook</option><option>Instagram</option>
+   <option>YouTube</option><option>TikTok</option>
+  </select>
+  <label>আজকের লক্ষ্য</label>
+  <textarea id="platformGoal" placeholder="আজ এই প্ল্যাটফর্মে কী করতে চাও?"></textarea>
+  <button class="primary full" onclick="savePlatform()">লক্ষ্য সংরক্ষণ</button>
+  <div id="platformList"></div>
+ </div>
+ <div class="card">
+  <h3>কনটেন্ট প্রকাশের আগে যাচাই</h3>
+  <div id="checks">
+   <label><input type="checkbox"> ভিডিওর প্রথম ৩ সেকেন্ড আকর্ষণীয়</label>
+   <label><input type="checkbox"> ভিডিও নিজের তৈরি বা ব্যবহারের অনুমতি আছে</label>
+   <label><input type="checkbox"> শব্দ ও সাবটাইটেল পরিষ্কার</label>
+   <label><input type="checkbox"> ক্যাপশন ও প্রাসঙ্গিক হ্যাশট্যাগ আছে</label>
+   <label><input type="checkbox"> সঠিক দর্শকের জন্য প্রকাশ করা হচ্ছে</label>
+  </div>
+ </div>
+ <div class="card">
+  <h3>সাপ্তাহিক পারফরম্যান্স নোট</h3>
+  <label>Views</label><input id="views" type="number" placeholder="মোট ভিউ">
+  <label>Followers</label><input id="followers" type="number" placeholder="ফলোয়ার">
+  <label>কী শিখলে?</label><textarea id="platformLearning"></textarea>
+  <button class="primary" onclick="saveStats()">পরিসংখ্যান সংরক্ষণ</button>
+  <div id="statsResult"></div>
+ </div>
 </section>
+
+<!-- CONTENT STUDIO -->
 <section id="studio">
-<div class="card"><h2>কনটেন্ট আইডিয়া তৈরি</h2><label>কনটেন্টের ধরন</label><select id="kind"><option>Motivation</option><option>Life Story</option><option>Family & Emotion</option><option>Funny / Mini Cat</option><option>AI Fantasy</option><option>Fashion & Craft</option><option>Love & Friendship</option></select>
-<label>ভিডিওর বিষয়</label><input id="topic" placeholder="যেমন: কঠিন সময়ে নিজেকে বিশ্বাস করা">
-<label>ভাষা</label><select id="language"><option>বাংলা</option><option>বাংলা + English</option><option>English</option></select>
-<button class="primary" onclick="makeIdea()">কনটেন্ট প্যাকেজ তৈরি</button><div id="idea" class="item" style="display:none"></div></div>
-<div class="card"><h3>নিজের স্ক্রিপ্ট লাইব্রেরি</h3><label>স্ক্রিপ্ট / ক্যাপশন লিখো</label><textarea id="scriptText" placeholder="তোমার নিজের লেখা এখানে রাখো..."></textarea><button class="primary" onclick="saveScript()">লাইব্রেরিতে সংরক্ষণ</button><div id="scripts"></div></div>
+ <div class="card">
+  <h2>🎬 Content & Viral Studio</h2>
+  <label>কনটেন্টের ধরন</label>
+  <select id="kind">
+   <option>Motivation</option><option>Life Story</option>
+   <option>Family & Emotion</option><option>Mini Cat</option>
+   <option>AI Fantasy</option><option>Fashion & Craft</option>
+   <option>Love & Friendship</option><option>Education</option>
+  </select>
+  <label>ভিডিওর বিষয়</label>
+  <input id="topic" placeholder="যেমন: নিজের স্বপ্ন পূরণের চেষ্টা">
+  <label>ভিডিওর দৈর্ঘ্য</label>
+  <select id="duration"><option>৩০–৪০ সেকেন্ড</option><option>২০–৩০ সেকেন্ড</option><option>১–৩ মিনিট</option></select>
+  <label>ভাষা</label>
+  <select id="language"><option>বাংলা</option><option>বাংলা + English</option><option>English</option></select>
+  <button class="primary full" onclick="makeContent()">✨ কনটেন্ট প্যাকেজ তৈরি</button>
+  <div id="contentResult"></div>
+ </div>
+ <div class="card">
+  <h3>Viral Caption & Title Generator</h3>
+  <label>বিষয় লিখো</label>
+  <input id="captionTopic" placeholder="যেমন: জীবনের কঠিন সময়">
+  <button class="secondary full" onclick="makeCaption()">Caption, Hook ও Title তৈরি</button>
+  <div id="captionResult"></div>
+ </div>
+ <div class="card">
+  <h3>AI Video Prompt Studio</h3>
+  <label>ভিডিওর দৃশ্য</label>
+  <textarea id="scene" placeholder="যেমন: বৃষ্টির দিনে জানালার পাশে একটি সুন্দর দৃশ্য"></textarea>
+  <label>স্টাইল</label>
+  <select id="style"><option>Cinematic realistic</option><option>Fantasy art</option><option>3D animation</option><option>Watercolor</option><option>Fashion editorial</option></select>
+  <button class="primary full" onclick="makePrompt()">AI Prompt তৈরি</button>
+  <div id="promptResult"></div>
+  <p class="muted">এই Prompt কপি করে উপযুক্ত AI টুলে ব্যবহার করতে পারো।</p>
+ </div>
 </section>
-<section id="growth">
-<div class="card"><h2>৯০ দিনের Creator Roadmap</h2><p class="muted">এটি শেখা ও কাজের পরিকল্পনা; নির্দিষ্ট আয় বা ভাইরাল হওয়ার প্রতিশ্রুতি নয়।</p>
-<div class="item"><span class="pill">দিন ১–৩০ · ভিত্তি</span><h3>নিজস্ব কনটেন্ট ও নিয়মিততা</h3><ul><li>প্রতিটি প্ল্যাটফর্মের প্রোফাইল ও বায়ো ঠিক করা</li><li>নিজের ২–৩টি কনটেন্ট থিম পরীক্ষা করা</li><li>সপ্তাহে অন্তত ৩টি মানসম্মত অরিজিনাল ভিডিওর লক্ষ্য</li><li>হুক, গল্প বলা, আলো ও অডিও অনুশীলন</li></ul></div>
-<div class="item"><span class="pill">দিন ৩১–৬০ · উন্নতি</span><h3>দর্শক বোঝা ও দক্ষতা বাড়ানো</h3><ul><li>Retention, watch time, comments ও shares দেখা</li><li>ভালো ফলের বিষয় নিয়ে নতুনভাবে কাজ করা</li><li>সাবটাইটেল ও পরিষ্কার এডিটিং অনুশীলন</li><li>Fashion / AI কাজের নমুনা সাজানো</li></ul></div>
-<div class="item"><span class="pill">দিন ৬১–৯০ · আয়ের প্রস্তুতি</span><h3>পেশাদার উপস্থিতি</h3><ul><li>Brand portfolio ও যোগাযোগের পরিচিতি তৈরি</li><li>নিজের কাজের নমুনা ও সার্ভিস তালিকা সাজানো</li><li>প্ল্যাটফর্মের Monetization eligibility যাচাই</li><li>আয়-ব্যয় ও কাজের ফলাফল পর্যালোচনা</li></ul></div></div>
-<div class="card"><h3>সাপ্তাহিক পর্যালোচনা</h3><textarea id="review" placeholder="এই সপ্তাহে কী ভালো হলো? কী শিখলে? পরের সপ্তাহে কী বদলাবে?"></textarea><button class="primary" onclick="saveReview()">পর্যালোচনা সংরক্ষণ</button><p class="muted" id="reviewStatus"></p></div>
+
+<!-- FASHION -->
+<section id="fashion">
+ <div class="card">
+  <h2>🧵 Fashion Designer Studio</h2>
+  <p class="muted">নিজের পোশাক, নকশা ও হাতের কাজের নতুন আইডিয়া সাজিয়ে রাখো।</p>
+  <label>ডিজাইনের বিভাগ</label>
+  <select id="fashionType">
+   <option>Pakistani Long Kameez</option>
+   <option>Indian Dress</option><option>Neckline Design</option>
+   <option>Sleeve Design</option><option>Dupatta Design</option>
+   <option>Lace & Chumki Work</option><option>Beads & Hand Embroidery</option>
+   <option>Nakshi Kantha</option><option>Applique Work</option>
+   <option>Block & Batik</option><option>Bedsheet & Home Decor</option>
+  </select>
+  <label>রঙের পছন্দ</label>
+  <select id="fashionColor">
+   <option>Royal Blue & Gold</option><option>Maroon & Cream</option>
+   <option>Emerald Green & Gold</option><option>Pink & White</option>
+   <option>Black & Silver</option><option>নিজস্ব রঙের সমন্বয়</option>
+  </select>
+  <label>বিশেষ নির্দেশনা</label>
+  <textarea id="fashionNote" placeholder="যেমন: ফুল ও পাতার মোটিফ, হাতের কাজ, সুন্দর বর্ডার"></textarea>
+  <button class="primary full" onclick="makeFashion()">নতুন ডিজাইন আইডিয়া তৈরি</button>
+  <div id="fashionResult"></div>
+ </div>
+ <div class="card">
+  <h3>নিজের ডিজাইন সংরক্ষণ</h3>
+  <label>ডিজাইনের নাম</label><input id="designName" placeholder="ডিজাইনের নাম">
+  <label>ডিজাইনের বিবরণ</label><textarea id="designDescription" placeholder="ডিজাইনের কাজ, রঙ ও উপকরণ"></textarea>
+  <button class="primary" onclick="saveDesign()">ডিজাইন সংরক্ষণ</button>
+  <div id="designList"></div>
+ </div>
+ <div class="card">
+  <h3>Fashion কাজের দক্ষতা তালিকা</h3>
+  <ul>
+   <li>পোশাকের স্কেচ ও প্যাটার্ন পরিকল্পনা</li>
+   <li>নেকলাইন ও হাতার ডিজাইন</li>
+   <li>লেস, চুমকি ও পুঁতির কাজ</li>
+   <li>নকশি কাঁথা ও হাতের সেলাই</li>
+   <li>অ্যাপ্লিক ও ব্লক-বাটিক</li>
+   <li>বেডশিট ও ঘর সাজানোর কাজ</li>
+  </ul>
+ </div>
 </section>
+
+<!-- PLANNER -->
+<section id="planner">
+ <div class="card">
+  <h2>📅 Daily Creator Schedule</h2>
+  <p class="muted">প্রতিদিনের কাজ নিজের সময় অনুযায়ী সাজিয়ে নাও।</p>
+  <div id="tasks"></div>
+  <button class="secondary" onclick="resetTasks()">আজকের চেকলিস্ট রিসেট</button>
+ </div>
+ <div class="card">
+  <h3>নিজের কাজ যোগ করো</h3>
+  <label>কাজের নাম</label><input id="newTask" placeholder="যেমন: নতুন ভিডিও তৈরি">
+  <label>সময়</label><input id="newTime" placeholder="যেমন: ৫:০০ PM">
+  <button class="primary" onclick="addTask()">কাজ যোগ করো</button>
+ </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+ <div class="card">
+  <h2>🚀 ৯০ দিনের Growth Roadmap</h2>
+  <div class="item">
+   <span class="pill">দিন ১–৩০</span>
+   <h3>ভিত্তি তৈরি</h3>
+   <ul>
+    <li>প্রোফাইল ও বায়ো সাজানো</li>
+    <li>নিজের কনটেন্টের বিষয় নির্বাচন</li>
+    <li>ভিডিও রেকর্ডিং ও এডিটিং শেখা</li>
+    <li>সপ্তাহে অন্তত ৩টি মানসম্মত ভিডিওর লক্ষ্য</li>
+   </ul>
+  </div>
+  <div class="item">
+   <span class="pill">দিন ৩১–৬০</span>
+   <h3>দর্শক ও দক্ষতা বৃদ্ধি</h3>
+   <ul>
+    <li>Watch time ও retention দেখা</li>
+    <li>ভালো ফল করা বিষয় নিয়ে নতুন ভিডিও</li>
+    <li>সাবটাইটেল ও গল্প বলা অনুশীলন</li>
+    <li>Fashion ও AI কাজের নমুনা তৈরি</li>
+   </ul>
+  </div>
+  <div class="item">
+   <span class="pill">দিন ৬১–৯০</span>
+   <h3>আয়ের প্রস্তুতি</h3>
+   <ul>
+    <li>নিজের কাজের পোর্টফোলিও তৈরি</li>
+    <li>ফ্যাশন সার্ভিসের নমুনা সাজানো</li>
+    <li>যোগ্যতা ও Monetization status যাচাই</li>
+    <li>আয়-ব্যয় ও অগ্রগতি পর্যালোচনা</li>
+   </ul>
+  </div>
+ </div>
+ <div class="card">
+  <h3>সাপ্তাহিক রিভিউ</h3>
+  <textarea id="review" placeholder="এই সপ্তাহে কী শিখলে? কী ভালো হলো?"></textarea>
+  <button class="primary" onclick="saveReview()">রিভিউ সংরক্ষণ</button>
+  <p class="muted" id="reviewStatus"></p>
+ </div>
+</section>
+
+<!-- INCOME -->
 <section id="income">
-<div class="card"><h2>আয়ের হিসাব</h2><div class="grid"><div class="stat"><span class="muted">মোট আয়</span><b id="incomeSum">৳0</b></div><div class="stat"><span class="muted">এন্ট্রি</span><b id="incomeEntries">0</b></div></div>
-<label>প্ল্যাটফর্ম / কাজ</label><select id="source"><option>Facebook</option><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Fashion Order</option><option>Other</option></select>
-<div class="row"><div><label>টাকার পরিমাণ (৳)</label><input id="amount" type="number" min="0" placeholder="0"></div><div><label>তারিখ</label><input id="incomeDate" type="date"></div></div>
-<label>নোট (ঐচ্ছিক)</label><input id="incomeNote" placeholder="যেমন: ডিজাইন অর্ডার">
-<button class="primary" onclick="addIncome()">আয়ের এন্ট্রি যোগ করো</button><div id="incomeList"></div></div>
-<div class="card"><h3>তথ্য ব্যাকআপ</h3><p class="muted">এই অ্যাপের তথ্য এই ব্রাউজার/ডিভাইসে সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছে গেলে তথ্য হারাতে পারে।</p><button class="secondary" onclick="exportData()">ডেটা ব্যাকআপ ডাউনলোড</button></div>
+ <div class="card">
+  <h2>💰 Income Planner</h2>
+  <div class="grid">
+   <div class="stat"><span class="muted">মোট আয়</span><b id="incomeSum">৳0</b></div>
+   <div class="stat"><span class="muted">মোট এন্ট্রি</span><b id="incomeEntries">0</b></div>
+  </div>
+  <label>আয়ের উৎস</label>
+  <select id="source">
+   <option>Facebook</option><option>Instagram</option>
+   <option>YouTube</option><option>TikTok</option>
+   <option>Fashion Order</option><option>Design Service</option><option>Other</option>
+  </select>
+  <div class="row">
+   <div><label>পরিমাণ (৳)</label><input id="amount" type="number" min="0"></div>
+   <div><label>তারিখ</label><input id="incomeDate" type="date"></div>
+  </div>
+  <label>বিবরণ</label><input id="incomeNote" placeholder="কাজের বিবরণ">
+  <button class="primary full" onclick="addIncome()">আয়ের হিসাব যোগ করো</button>
+  <div id="incomeList"></div>
+ </div>
+ <div class="card">
+  <h3>মাসিক লক্ষ্য</h3>
+  <label>নিজের লক্ষ্য (৳)</label><input id="target" type="number" min="0">
+  <button class="secondary" onclick="saveTarget()">লক্ষ্য সংরক্ষণ</button>
+  <div id="targetResult" class="muted"></div>
+  <p class="muted">লক্ষ্য একটি পরিকল্পনা, নিশ্চিত আয় নয়।</p>
+ </div>
 </section>
-<footer>ANJUMANARA CREATOR BUSINESS WORLD · VERSION 2.0</footer>
+
+<!-- LIBRARY -->
+<section id="library">
+ <div class="card">
+  <h2>📚 My Creator Library</h2>
+  <label>নিজের স্ক্রিপ্ট, ক্যাপশন বা নোট</label>
+  <textarea id="scriptText" placeholder="নিজের লেখা এখানে রাখো..."></textarea>
+  <button class="primary full" onclick="saveScript()">লাইব্রেরিতে সংরক্ষণ</button>
+  <div id="scripts"></div>
+ </div>
+ <div class="card">
+  <h3>ডেটা ব্যাকআপ</h3>
+  <p class="muted">এই ডিভাইসের ব্রাউজারে তথ্য সংরক্ষিত থাকে। ব্যাকআপ ডাউনলোড করে রাখো।</p>
+  <button class="secondary full" onclick="exportData()">⬇ ডেটা ব্যাকআপ ডাউনলোড</button>
+  <label>আগের ব্যাকআপ ফিরিয়ে আনো</label>
+  <input type="file" id="backupFile" accept=".json,application/json">
+  <button class="secondary full" onclick="importData()">ব্যাকআপ Restore</button>
+ </div>
+</section>
+
+<footer>ANJUMANARA CREATOR BUSINESS WORLD · VERSION 3.0</footer>
 </main>
+
 <script>
 const $=id=>document.getElementById(id);
-const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const read=(k,d)=>{
+ try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}
+};
 const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let tasks=read('acbw_tasks',[
-{time:'7:20 AM',name:'আজকের পরিকল্পনা ও আইডিয়া',done:false},
-{time:'4:00 PM',name:'ভিডিও রেকর্ডিং',done:false},
-{time:'4:30 PM',name:'এডিটিং ও সাবটাইটেল',done:false},
-{time:'6:00 PM',name:'পোস্ট / পাবলিশ',done:false},
-{time:'7:30 PM',name:'কমেন্ট ও দর্শকের সঙ্গে যোগাযোগ',done:false},
-{time:'8:30 PM',name:'ভিউ ও পারফরম্যান্স দেখা',done:false},
-{time:'8:45 PM',name:'আগামীকালের পরিকল্পনা',done:false}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+const money=n=>'৳'+Number(n||0).toLocaleString('en-IN');
+
+let tasks=read('ac_tasks',[
+ {time:'সকাল ৭:২০',name:'আজকের পরিকল্পনা ও আইডিয়া',done:false},
+ {time:'সকাল ৮:০০',name:'নতুন বিষয় শেখা',done:false},
+ {time:'বিকেল ৪:০০',name:'ভিডিও রেকর্ডিং',done:false},
+ {time:'বিকেল ৪:৩০',name:'এডিটিং ও সাবটাইটেল',done:false},
+ {time:'সন্ধ্যা ৬:০০',name:'ভিডিও প্রকাশ',done:false},
+ {time:'সন্ধ্যা ৭:৩০',name:'কমেন্টের উত্তর',done:false},
+ {time:'রাত ৮:৩০',name:'পারফরম্যান্স দেখা',done:false}
 ]);
-let incomes=read('acbw_income',[]), scripts=read('acbw_scripts',[]);
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');}));
-function renderTasks(){$('tasks').innerHTML=tasks.map((t,i)=>`<label class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})"><span><b>${t.time}</b> · ${escapeHtml(t.name)}</span></label>`).join('');$('doneCount').textContent=tasks.filter(t=>t.done).length+'/'+tasks.length;write('acbw_tasks',tasks)}
-function toggleTask(i){tasks[i].done=!tasks[i].done;renderTasks()}
-function resetTasks(){tasks.forEach(t=>t.done=false);renderTasks()}
-function addTask(){let n=$('newTask').value.trim(),t=$('newTime').value.trim()||'নিজের সময়';if(!n)return;tasks.push({time:t,name:n,done:false});$('newTask').value='';$('newTime').value='';renderTasks()}
-function makeIdea(){let k=$('kind').value,topic=$('topic').value.trim()||'জীবনের একটি শিক্ষা',lang=$('language').value;let hook=`“${topic}—এই কথাটি হয়তো আজ তোমার শোনা দরকার।”`;let body=`কখনো কখনো পথ কঠিন মনে হয়। কিন্তু ছোট ছোট চেষ্টা, ধৈর্য আর নিজের কাজের প্রতি সততা আমাদের এগিয়ে যেতে সাহায্য করে। অন্যের সঙ্গে তুলনা নয়—গতকালের নিজের চেয়ে আজ একটু ভালো হওয়াই লক্ষ্য।`;let cap=`প্রতিটি ছোট পদক্ষেপই একদিন বড় পরিবর্তনের অংশ হতে পারে। ✨`;let tags='#Motivation #LifeStory #BanglaContent #CreatorJourney';$('idea').style.display='block';$('idea').innerHTML=`<h3>${escapeHtml(k)} · ${escapeHtml(topic)}</h3><p><b>৩ সেকেন্ডের হুক:</b> ${escapeHtml(hook)}</p><p><b>ভয়েসওভার খসড়া:</b> ${escapeHtml(body)}</p><p><b>ক্যাপশন:</b> ${escapeHtml(cap)}</p><p><b>Hashtags:</b> ${tags}</p><p class="muted">ভাষা নির্বাচন: ${escapeHtml(lang)} · প্রকাশের আগে নিজের অভিজ্ঞতা ও ভাষায় সম্পাদনা করো।</p>`}
-function saveScript(){let s=$('scriptText').value.trim();if(!s)return;scripts.unshift(s);write('acbw_scripts',scripts);$('scriptText').value='';renderScripts()}
-function renderScripts(){$('scripts').innerHTML=scripts.map((s,i)=>`<div class="item">${escapeHtml(s)}<p><button class="secondary" onclick="deleteScript(${i})">মুছুন</button></p></div>`).join('')}
-function deleteScript(i){scripts.splice(i,1);write('acbw_scripts',scripts);renderScripts()}
-function addIncome(){let a=Number($('amount').value);if(!(a>0))return alert('সঠিক টাকার পরিমাণ লিখো।');incomes.unshift({source:$('source').value,amount:a,date:$('incomeDate').value,note:$('incomeNote').value});write('acbw_income',incomes);$('amount').value='';$('incomeNote').value='';renderIncome()}
-function renderIncome(){let sum=incomes.reduce((s,x)=>s+x.amount,0);$('totalIncome').textContent='৳'+sum.toLocaleString('en-IN');$('incomeSum').textContent='৳'+sum.toLocaleString('en-IN');$('incomeEntries').textContent=incomes.length;$('incomeList').innerHTML=incomes.map(x=>`<div class="item"><b>${escapeHtml(x.source)}</b> · ৳${x.amount.toLocaleString('en-IN')}<div class="muted">${escapeHtml(x.date||'তারিখ নেই')} ${escapeHtml(x.note||'')}</div></div>`).join('')}
-function saveReview(){write('acbw_review',$('review').value);$('reviewStatus').textContent='এই ডিভাইসে সংরক্ষিত হয়েছে।'}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function exportData(){let data={tasks,incomes,scripts,review:read('acbw_review','')};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Anjumanara_Creator_Backup.json';a.click();URL.revokeObjectURL(a.href)}
-$('review').value=read('acbw_review','');renderTasks();renderIncome();renderScripts();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+let incomes=read('ac_income',[]);
+let scripts=read('ac_scripts',[]);
+let designs=read('ac_designs',[]);
+let platformGoals=read('ac_platforms',[]);
+
+document.querySelectorAll('.nav button').forEach(b=>{
+ b.addEventListener('click',()=>{
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  $(b.dataset.tab).classList.add('active');
+ });
+});
+
+function renderScripts(){
+ $('scripts').innerHTML=scripts.map((s,i)=>`
+ <div class="item">${esc(s)}
+ <button class="secondary" onclick="copyText(decodeURIComponent('${encodeURIComponent(s)}'))">কপি</button>
+ <button class="danger" onclick="deleteScript(${i})">মুছুন</button></div>`).join('');
+ $('homeScripts').textContent=scripts.length;
+  }
+
+function makeContent(){
+ let kind=$('kind').value;
+ let topic=$('topic').value.trim()||'নিজের স্বপ্ন';
+ let duration=$('duration').value;
+ let lang=$('language').value;
+ let hook='একটু থামো! এই কথাটি তোমার কাজে লাগতে পারে।';
+ let body=`${topic} নিয়ে আজকের গল্প। জীবনে সবকিছু একদিনে হয় না। ছোট ছোট চেষ্টা, ধৈর্য এবং নিয়মিত শেখার মাধ্যমে আমরা নিজেদের দক্ষতা বাড়াতে পারি। অন্যের সঙ্গে তুলনা না করে নিজের অগ্রগতির দিকে মনোযোগ দাও। আজ একটি ছোট পদক্ষেপ নাও।`;
+ let caption=`${topic} — প্রতিটি ছোট চেষ্টা তোমার শেখার পথে একটি নতুন ধাপ। ✨`;
+ let title=`${topic} | একটি ছোট গল্প ও শিক্ষা`;
+ let tags='#BanglaContent #CreatorJourney #OriginalContent #LearnAndGrow';
+ let result=`বিভাগ: ${kind}
+দৈর্ঘ্য: ${duration}
+ভাষা: ${lang}
+
+🎯 TITLE:
+${title}
+
+⚡ ৩ সেকেন্ডের HOOK:
+${hook}
+
+🎙️ VOICEOVER:
+${body}
+
+📝 CAPTION:
+${caption}
+
+🔎 HASHTAGS:
+${tags}
+
+📹 VIDEO PLAN:
+১. প্রথমে বিষয়ের সঙ্গে সম্পর্কিত দৃশ্য।
+২. নিজের কণ্ঠে গল্প বলো।
+৩. গুরুত্বপূর্ণ বাক্যে স্ক্রিন টেক্সট দাও।
+৪. শেষে একটি সহজ প্রশ্ন বা CTA দাও।
+
+প্রকাশের আগে নিজের অভিজ্ঞতা দিয়ে স্ক্রিপ্টটি আরও নিজস্ব করো।`;
+ showResult('contentResult',result);
 }
-</script>
-</body></html>
+function makeCaption(){
+ let t=$('captionTopic').value.trim()||'জীবনের শিক্ষা';
+ let result=`TITLE:
+${t} — একটি নতুন উপলব্ধি
+
+HOOK:
+একটি কথা মনে রেখো, তোমার প্রতিটি ছোট চেষ্টার মূল্য আছে।
+
+CAPTION:
+${t}। নিজের পথে ধীরে ধীরে এগিয়ে যাও। শেখা কখনো বন্ধ কোরো না। ✨
+
+CTA:
+তোমার কাছে এই কথার অর্থ কী? কমেন্টে জানাও।
+
+KEYWORDS:
+Life, Growth, Inspiration, Learning, Creator
+
+HASHTAGS:
+#BanglaReels #LifeStory #Motivation #Creator`;
+ showResult('captionResult',result);
+}
+function makePrompt(){
+ let scene=$('scene').value.trim();
+ if(!scene)return alert('দৃশ্যের বর্ণনা লিখো।');
+ let style=$('style').value;
+ showResult('promptResult',
+ `AI VIDEO PROMPT:
+${scene}
+
+Visual style: ${style}
+Vertical format: 9:16
+Camera: Smooth cinematic movement
+Lighting: Soft natural lighting
+Quality: High detail
+Composition: Clear subject and uncluttered background
+
+Avoid: Distorted objects, unreadable text, inconsistent details.`);
+}
+function showResult(id,text){
+ $(id).innerHTML=`<div class="result">${esc(text)}</div>
+ <button class="secondary" onclick="copyText(decodeURIComponent('${encodeURIComponent(text)}'))">কপি করো</button>`;
+  }
+function copyText(t){
+ if(navigator.clipboard&&location.protocol==='https:'){
+  navigator.clipboard.writeText(t).then(()=>alert('কপি হয়েছে!')).catch(()=>fallbackCopy(t));
+ }else fallbackCopy(t);
+}
+function fallbackCopy(t){
+ let a=document.createElement('textarea');a.value=t;
+ document.body.appendChild(a);a.select();
+ try{document.execCommand('copy');alert('কপি হয়েছে!')}catch(e){alert('লেখাটি নির্বাচন করে কপি করো।')}
+ a.remove();
+}
+
+function makeFashion(){
+ let type=$('fashionType').value;
+ let color=$('fashionColor').value;
+ let note=$('fashionNote').value.trim()||'ফুল, পাতা ও সুন্দর বর্ডার';
+ let result=`DESIGN CONCEPT: ${type}
+
+COLOR PALETTE:
+${color}
+
+DESIGN DETAILS:
+• মূল পোশাকের আকৃতি পরিষ্কার ও ভারসাম্যপূর্ণ রাখো।
+• ${note}
+• নেকলাইন, হাতা ও বর্ডারের নকশার মধ্যে মিল রাখো।
+• কাজের ঘনত্ব অনুযায়ী ফাঁকা জায়গা রাখো।
+• কাপড়ের ধরন অনুযায়ী সুতা ও অলংকরণ বেছে নাও।
+
+PRACTICE PLAN:
+১. প্রথমে কাগজে স্কেচ আঁকো।
+২. ছোট নমুনায় রঙ ও সেলাই 
